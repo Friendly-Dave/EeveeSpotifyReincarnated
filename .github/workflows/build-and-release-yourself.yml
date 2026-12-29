@@ -33,10 +33,6 @@ jobs:
     permissions:
       contents: write
     steps:
-      - name: Fix OpenSSL version on macOS-15
-        run: |
-          brew uninstall --ignore-dependencies openssl@1.1 || true
-
       - uses: actions/checkout@v4
         with:
           submodules: recursive
@@ -70,6 +66,11 @@ jobs:
           path: ${{ github.workspace }}/theos
           submodules: recursive
 
+      - name: Fix OpenSSL version on macOS-15
+        run: |
+          brew uninstall --ignore-dependencies openssl@1.1 || true
+      - uses: actions/checkout@v4
+      
       - name: Install build tools
         run: |
           brew install make dpkg ldid wget
