@@ -33,6 +33,11 @@ jobs:
     permissions:
       contents: write
     steps:
+      - name: Fix OpenSSL version on macOS-15
+        run: |
+          brew uninstall --ignore-dependencies openssl@1.1 || true
+      - uses: actions/checkout@v4
+
       - uses: actions/checkout@v4
         with:
           submodules: recursive
