@@ -68,8 +68,18 @@ jobs:
 
       - name: Fix OpenSSL version on macOS-15
         run: |
+          git -C "$(brew --repository homebrew/core)" clean -df || true
           brew uninstall --ignore-dependencies openssl@1.1 || true
-      - uses: actions/checkout@v4
+          brew install openssl@3
+          brew link --force --overwrite openssl@3
+
+          OPENSSL_PREFIX="$(brew --prefix openssl@3)"
+          echo "$OPENSSL_PREFIX/bin" >> $GITHUB_PATH
+          echo "OPENSSL_DIR=$OPENSSL_PREFIX" >> $GITHUB_ENV
+          echo "OPENSSL_ROOT_DIR=$OPENSSL_PREFIX" >> $GITHUB_ENV
+          echo "LDFLAGS=-L$OPENSSL_PREFIX/lib" >> $GITHUB_ENV
+          echo "CPPFLAGS=-I$OPENSSL_PREFIX/include" >> $GITHUB_ENV
+          echo "PKG_CONFIG_PATH=$OPENSSL_PREFIX/lib/pkgconfig" >> $GITHUB_ENV
       
       - name: Install build tools
         run: |
